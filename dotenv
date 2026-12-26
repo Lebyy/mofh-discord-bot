@@ -1,2 +1,4 @@
 mofh_api_user='yourusername'
 mofh_api_key='yourkey'
+# Optional HTTP(S) proxy for MOFH API requests
+# PROXY_URL='http://127.0.0.1:8080'

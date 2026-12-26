@@ -10,7 +10,25 @@
 
 var config = require('./config.json');
 var Discord = require('discord.js');
+var axios = require('axios');
 var client = new Discord.Client();
+
+require('dotenv').config();
+if (process.env.PROXY_URL) {
+    try {
+        var proxy = new URL(process.env.PROXY_URL);
+        axios.defaults.proxy = {
+            host: proxy.hostname,
+            port: proxy.port || (proxy.protocol === 'https:' ? 443 : 80),
+            auth: proxy.username ? {
+                username: decodeURIComponent(proxy.username),
+                password: decodeURIComponent(proxy.password)
+            } : undefined
+        };
+    } catch (err) {
+        console.warn(`Invalid PROXY_URL: ${err.message}`);
+    }
+}
 
 client.on('ready', async() => {
     console.log(`${client.user.username} has logged in successfully!`);
@@ -30,6 +48,9 @@ client.on('message', async(msg) => {
         var file = require(`./commands/${cmd}.js`);
         file.run(client, msg, args);
     } catch(err) {
+        if (err.code === 'MODULE_NOT_FOUND' && err.message.includes(`./commands/${cmd}.js`)) {
+            return msg.channel.send(`**:x: | Command \`${prefix}${cmd}\` does not exist. Use \`${prefix}help\` to see available commands.**`);
+        }
         console.warn(err);
     }
 });
