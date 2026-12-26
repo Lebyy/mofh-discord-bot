@@ -1,21 +1,44 @@
-# MOFH Discord Bot
-## What is this?
-This is code created, and put into the public domain to help people with their projects and learn.  
+<h1 align="center">MOFH Discord Bot</h1>
+<p align="center">
+  <img src="assets/banner.svg" alt="MOFH Discord Bot banner: manage a free host on the MOFH network from Discord" width="100%">
+</p>
+<p align="center">
+  <a href="https://github.com/Lebyy/mofh-discord-bot/blob/master/package.json"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue?style=for-the-badge"></a>
+  <a href="https://github.com/Lebyy/mofh-discord-bot/blob/master/LICENSE"><img alt="License: The Unlicense" src="https://img.shields.io/badge/license-Unlicense-6b7280?style=for-the-badge"></a>
+  <a href="https://github.com/discordjs/discord.js"><img alt="discord.js 12" src="https://img.shields.io/badge/discord.js-12-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+  <a href="https://nodejs.org"><img alt="Node.js" src="https://img.shields.io/badge/Node.js-JavaScript-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"></a>
+</p>
 
-## What can I do with this bot?
-You can use it to manage your own free host on mofh network.
+A Discord bot for managing a free host on the MOFH network. It handles account creation, password resets, suspension, domain checks, and user domains from Discord.
 
-## What do I need to run this code?
-### Node.JS
-Node.js® is a JavaScript runtime built on Chrome's V8 JavaScript engine.
-[Website](https://nodejs.org)
+## 🧭 How it works
 
-### Discord.JS
-A powerful library for interacting with the Discord API.
-[NPM](https://npmjs.com/package/discord.js)
-[Website](https://discord.js.org)
+<p align="center">
+  <img src="assets/flow.svg" alt="Flow: a Discord command goes to a command handler, which calls the MOFH API and parses the XML response into a Discord reply." width="100%">
+</p>
 
-## Getting started
-To get install all needed packages, use `npm install`. You **must** put a Discord **bot** token in `config.json` and make sure to rename `dotenv` to `.env` and enter your **mofh username and key** in the .env file. Once you've done that make sure to whitelist the IP on mofh. You can use `npm start` to start the bot.
+The bot uses `discord.js` 12, sends MOFH requests with `axios`, and parses XML responses with `xml2js`.
 
-> Do not put a user account token in `config.json`. [Selfbotting is against Discord's Terms Of Services and you risk account termination](https://support.discord.com/hc/en-us/articles/115002192352-Automated-user-accounts-self-bots) by using one.
+## 💬 Command modules
+
+`createaccount`, `resetpassword`, `suspendaccount`, `unsuspendaccount`, `getavailability`, `getuserdomains`, `ping`, and `help`.
+
+## ⚙️ Setup
+
+1. Run `npm install`.
+2. Put a Discord bot token in `config.json`.
+3. Rename `dotenv` to `.env` and add your MOFH username and key.
+4. Whitelist your server IP on MOFH.
+5. Start the bot with `npm start`.
+
+Do not use a Discord user account token in `config.json`. Selfbotting is against Discord's Terms of Service.
+
+## 🔗 Links
+
+- [Node.js](https://nodejs.org)
+- [discord.js](https://discord.js.org)
+- [discord.js on npm](https://npmjs.com/package/discord.js)
+
+## 📝 License
+
+[The Unlicense](https://github.com/Lebyy/mofh-discord-bot/blob/master/LICENSE).

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">MOFH Discord Bot</title>
+  <desc id="desc">MOFH Discord Bot: manage a free host on the MOFH network from Discord.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#091122"/><stop offset="55%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#164e63"/></linearGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#86efac"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>
+  </defs>
+  <rect width="1200" height="320" rx="28" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="27" fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="2"/>
+  <g opacity="0.42" filter="url(#blur)"><circle cx="900" cy="40" r="85" fill="#38bdf8"/><circle cx="1070" cy="280" r="100" fill="#86efac"/></g>
+  <g transform="translate(64 52)">
+    <rect width="184" height="30" rx="15" fill="#bae6fd" fill-opacity="0.12" stroke="#bae6fd" stroke-opacity="0.35"/>
+    <circle cx="17" cy="15" r="5" fill="#38bdf8"/>
+    <text x="30" y="20" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">MOFH MANAGEMENT BOT</text>
+    <text x="0" y="113" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="62" font-weight="750" letter-spacing="-2">MOFH Discord Bot</text>
+    <text x="2" y="164" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23">Manage a free host on the MOFH network from Discord.</text>
+  </g>
+  <g transform="translate(800 58)">
+    <rect width="338" height="204" rx="22" fill="#061318" fill-opacity="0.82" stroke="#94a3b8" stroke-opacity="0.3"/>
+    <rect x="22" y="24" width="122" height="30" rx="9" fill="#0f766e"/><text x="83" y="44" text-anchor="middle" fill="#ccfbf1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">!createaccount</text>
+    <rect x="22" y="70" width="292" height="1" fill="#94a3b8" opacity="0.22"/>
+    <circle cx="38" cy="101" r="5" fill="#86efac"/><rect x="52" y="96" width="182" height="10" rx="5" fill="#e2e8f0" opacity="0.55"/>
+    <circle cx="38" cy="130" r="5" fill="#38bdf8"/><rect x="52" y="125" width="146" height="10" rx="5" fill="#e2e8f0" opacity="0.4"/>
+    <path d="M24 166 H310" stroke="url(#p)" stroke-width="3" stroke-dasharray="3 7"/>
+    <circle cx="54" cy="166" r="5" fill="#86efac"/><circle cx="132" cy="166" r="4" fill="#38bdf8"/><circle cx="214" cy="166" r="4" fill="#86efac"/><circle cx="286" cy="166" r="4" fill="#38bdf8"/>
+  </g>
+</svg>
