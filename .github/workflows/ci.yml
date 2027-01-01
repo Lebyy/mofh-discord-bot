@@ -1,4 +1,4 @@
-name: Syntax Check
+name: Checks
 
 on:
   pull_request:
@@ -17,4 +17,16 @@ jobs:
         with:
           node-version: 22
       - run: node --check index.js
-      - run: for file in commands/*.js; do node --check "$file"; done
+      - run: for file in commands/*.js lib/*.js; do node --check "$file"; done
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # --ignore-scripts: no dependency here needs a postinstall hook, and none
+      # should be able to run one. The suite only needs axios/dotenv/xml2js.
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test
