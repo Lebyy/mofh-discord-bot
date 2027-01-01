@@ -21,7 +21,17 @@ The bot uses `discord.js` 12, sends MOFH requests with `axios`, and parses XML r
 
 ## 💬 Command modules
 
-`createaccount`, `resetpassword`, `suspendaccount`, `unsuspendaccount`, `getavailability`, `getuserdomains`, `ping`, and `help`.
+`createaccount`, `resetpassword`, `suspendaccount`, `unsuspendaccount`, `getavailability`, `getuserdomains`, `clients`, `ping`, and `help`.
+
+### 👥 The `clients` ledger
+
+The MOFH reseller API cannot list the accounts a reseller owns — `getuserdomains.php` needs a username you already know — so the bot keeps its own record in `clients.json`, keyed on username.
+
+- `createaccount` adds a row **only after a successful create**; a repeat create updates the existing row instead of duplicating it.
+- `clients` prints the ledger, splitting across messages before Discord's 2000-character cap.
+- A missing `clients.json` reads as an empty list. A malformed one throws rather than quietly dropping accounts, and a ledger write failure is logged without turning a successful create into an error reply.
+- The ledger does **not** backfill: it only knows accounts created through the bot.
+- `clients.json` is gitignored because it holds customer usernames.
 
 ## ⚙️ Setup
 
@@ -32,6 +42,14 @@ The bot uses `discord.js` 12, sends MOFH requests with `axios`, and parses XML r
 5. Start the bot with `npm start`.
 
 Do not use a Discord user account token in `config.json`. Selfbotting is against Discord's Terms of Service.
+
+## 🧪 Tests
+
+```console
+npm test
+```
+
+Runs the suite with Node's built-in test runner — no extra dependency. CI runs the same command on Node 22 alongside a syntax check.
 
 ## 🔗 Links
 
