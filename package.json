@@ -4,7 +4,8 @@
   "description": "A discord bot to manage your free host on the mofh network",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "node --test test/*.test.js"
   },
   "author": "lebyydev",
   "license": "The Unlicense",

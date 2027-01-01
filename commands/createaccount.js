@@ -11,6 +11,7 @@ const httpsAgent = new https.Agent({ rejectUnauthorized: false });
 
 const axios = require('axios');
 const querystring = require('querystring');
+const clients = require('../lib/clients');
 const parseXMLFunc = require('xml2js').parseString;
 function parseXML(xml) {
     var res = '';
@@ -94,6 +95,13 @@ if (!username || !password || !email || !domain || !plan){
                         error: '',
                     });
                     msg.channel.send(`**✅ | I have succesfully created an account with the following details - \n Username - ${vpusername} \n Password - ${password} \n Email - ${email} \n Domain - ${domain} \n Plan - ${plan}**`);
+                    // MOFH cannot list accounts, so record the one we just made.
+                    // A ledger failure must not turn a successful create into an error reply.
+                    try {
+                        clients.add({ username: vpusername !== 'none' ? vpusername : username, domain: domain, plan: plan });
+                    } catch (ledgerError) {
+                        console.warn(`Could not record client ${username}: ${ledgerError.message}`);
+                    }
                     return res;
                 } else {
                     status = 0;
